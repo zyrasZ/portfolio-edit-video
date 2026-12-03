@@ -33,6 +33,20 @@ const managedChannels = [
     accent: true,
   },
   {
+    id: 'source-vietnam-tiktok',
+    name: 'Source Việt Nam',
+    handle: '@source.vit.nam',
+    platform: 'TikTok',
+    status: 'current',
+    period: 'Đang quản lý',
+    role: 'Quản lý Kênh & Video Editor',
+    niche: 'Media & Nội dung số',
+    desc: 'Vận hành kênh TikTok Source Việt Nam, lên ý tưởng, dựng video ngắn chuẩn nhịp xu hướng và tối ưu tỷ lệ giữ chân người xem trên nền tảng TikTok.',
+    highlights: ['TikTok Video', 'Quản lý Kênh', 'Retention & Hook'],
+    channelUrl: 'https://www.tiktok.com/@source.vit.nam',
+    accent: true,
+  },
+  {
     id: 'foodsource-fb',
     name: 'FoodSource VN',
     handle: '@Foodsource.vn',
@@ -210,75 +224,86 @@ export default function ManagedChannels() {
 
         {/* Filter Tabs */}
         <div
-          className="channels-header-anim"
           style={{
             display: 'flex',
             justifyContent: 'center',
-            flexWrap: 'wrap',
-            gap: '8px',
             marginBottom: '40px',
           }}
         >
-          {filterTabs.map((tab) => {
-            const isActive = activeFilter === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setActiveFilter(tab.key)}
-                className="font-swiss"
-                style={{
-                  padding: '9px 18px',
-                  borderRadius: 'var(--radius-pills)',
-                  fontSize: '13px',
-                  fontWeight: 'var(--font-weight-semibold)',
-                  backgroundColor: isActive ? 'var(--color-carbon)' : 'var(--color-mist)',
-                  color: isActive ? 'var(--color-paper)' : 'var(--color-charcoal)',
-                  border: isActive
-                    ? '1px solid var(--color-carbon)'
-                    : '1px solid var(--color-fog)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  cursor: 'pointer',
-                  transition: 'all 0.22s ease',
-                }}
-              >
-                <span>{tab.label}</span>
-                <span
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: '700',
-                    padding: '1px 7px',
-                    borderRadius: 'var(--radius-pills)',
-                    backgroundColor: isActive
-                      ? 'var(--color-lime-spark)'
-                      : 'rgba(12, 10, 9, 0.08)',
-                    color: isActive ? 'var(--color-forest-ink)' : 'var(--color-charcoal)',
-                  }}
+          <div className="channels-tabs-track" role="tablist" aria-label="Lọc theo trạng thái kênh">
+            {filterTabs.map((tab) => {
+              const isActive = activeFilter === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(tab.key)}
+                  className={`font-swiss channels-tab-btn ${isActive ? 'is-active' : ''}`}
                 >
-                  {counts[tab.key]}
-                </span>
-              </button>
-            );
-          })}
+                  {isActive && (
+                    <motion.span
+                      layoutId="channels-active-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 35 }}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        borderRadius: 'var(--radius-pills)',
+                        backgroundColor: 'var(--color-carbon)',
+                        boxShadow: '0 4px 14px rgba(12, 10, 9, 0.16)',
+                        zIndex: 0,
+                      }}
+                    />
+                  )}
+                  <span className="channels-tab-content">
+                    <span>{tab.label}</span>
+                    <span
+                      className="channels-tab-count"
+                      style={{
+                        backgroundColor: isActive
+                          ? 'var(--color-lime-spark)'
+                          : 'rgba(12, 10, 9, 0.08)',
+                        color: isActive ? 'var(--color-forest-ink)' : 'var(--color-charcoal)',
+                      }}
+                    >
+                      {counts[tab.key]}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Channels Grid */}
-        <motion.div layout className="channels-grid">
-          <AnimatePresence mode="popLayout">
-            {filteredChannels.map((channel) => {
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={activeFilter}
+            className="channels-grid"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {filteredChannels.map((channel, index) => {
               const plat = platformConfig[channel.platform] || platformConfig.Facebook;
               const isCurrent = channel.status === 'current';
 
               return (
                 <motion.article
                   key={channel.id}
-                  layout
-                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.32,
+                    delay: index * 0.055,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{
+                    y: -5,
+                    transition: { duration: 0.2, ease: 'easeOut' },
+                  }}
                   className={`channel-card ${isCurrent ? 'channel-card-current' : ''}`}
                   style={{
                     backgroundColor: isCurrent ? 'var(--color-onyx)' : 'var(--surface-mist)',
@@ -294,7 +319,7 @@ export default function ManagedChannels() {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '18px',
-                    transition: 'transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease',
+                    transition: 'box-shadow 0.25s ease, border-color 0.25s ease',
                   }}
                 >
                   {/* Top Row: Platform + Status */}
@@ -375,15 +400,7 @@ export default function ManagedChannels() {
                     >
                       {isCurrent ? (
                         <>
-                          <span
-                            style={{
-                              width: '7px',
-                              height: '7px',
-                              borderRadius: '50%',
-                              backgroundColor: 'var(--color-forest-ink)',
-                              display: 'inline-block',
-                            }}
-                          />
+                          <span className="channel-live-dot" />
                           Đang quản lý
                         </>
                       ) : (
@@ -545,15 +562,60 @@ export default function ManagedChannels() {
                 </motion.article>
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       <style dangerouslySetInnerHTML={{ __html: `
+        .channels-tabs-track {
+          display: inline-flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 4px;
+          padding: 5px;
+          border-radius: var(--radius-pills);
+          background-color: var(--surface-mist);
+          border: 1px solid var(--color-fog);
+          box-shadow: inset 0 1px 2px rgba(12, 10, 9, 0.04);
+        }
+        .channels-tab-btn {
+          position: relative;
+          padding: 9px 18px;
+          border-radius: var(--radius-pills);
+          font-size: 13px;
+          font-weight: var(--font-weight-semibold);
+          color: var(--color-charcoal);
+          background: transparent;
+          border: none;
+          cursor: pointer;
+          transition: color 0.2s ease;
+        }
+        .channels-tab-btn:hover {
+          color: var(--color-carbon);
+        }
+        .channels-tab-btn.is-active,
+        .channels-tab-btn.is-active:hover {
+          color: var(--color-paper);
+        }
+        .channels-tab-content {
+          position: relative;
+          z-index: 1;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .channels-tab-count {
+          font-size: 11px;
+          font-weight: 700;
+          padding: 1px 7px;
+          border-radius: var(--radius-pills);
+          transition: background-color 0.22s ease, color 0.22s ease;
+        }
         .channels-grid {
           display: flex;
           flex-wrap: wrap;
           justify-content: center;
+          align-items: stretch;
           gap: 24px;
           max-width: 1080px;
           margin: 0 auto;
@@ -562,19 +624,54 @@ export default function ManagedChannels() {
           width: calc(50% - 12px);
           min-width: 0;
         }
-        .channel-card:hover {
-          transform: translateY(-4px);
+        .channel-card:not(.channel-card-current):hover {
+          box-shadow: 0 14px 30px rgba(12, 10, 9, 0.08) !important;
+          border-color: rgba(12, 10, 9, 0.16) !important;
         }
         .channel-card-current:hover {
-          box-shadow: 0 20px 44px rgba(150, 255, 26, 0.16), 0 8px 24px rgba(0, 0, 0, 0.24) !important;
+          box-shadow: 0 20px 44px rgba(150, 255, 26, 0.18), 0 8px 24px rgba(0, 0, 0, 0.24) !important;
         }
         .channel-visit-btn:hover {
           opacity: 0.9;
           transform: translateY(-1px);
         }
+        .channel-live-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background-color: var(--color-forest-ink);
+          display: inline-block;
+          box-shadow: 0 0 0 0 rgba(8, 51, 0, 0.45);
+          animation: channelLivePulse 2s infinite;
+        }
+        @keyframes channelLivePulse {
+          0% {
+            box-shadow: 0 0 0 0 rgba(8, 51, 0, 0.45);
+          }
+          70% {
+            box-shadow: 0 0 0 6px rgba(8, 51, 0, 0);
+          }
+          100% {
+            box-shadow: 0 0 0 0 rgba(8, 51, 0, 0);
+          }
+        }
         @media (max-width: 768px) {
           .channel-card {
             width: 100%;
+          }
+        }
+        @media (max-width: 480px) {
+          .channels-tabs-track {
+            border-radius: 20px;
+          }
+          .channels-tab-btn {
+            padding: 8px 13px;
+            font-size: 12px;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .channel-live-dot {
+            animation: none;
           }
         }
       `}} />
