@@ -7,6 +7,7 @@ export default function Navbar() {
   const navLinks = [
     { name: 'Showcase', href: '#showcase' },
     { name: 'About Me', href: '#about' },
+    { name: 'Channels', href: '#channels' },
     { name: 'Capabilities', href: '#capabilities' },
     { name: 'Contact', href: '#contact' },
   ];

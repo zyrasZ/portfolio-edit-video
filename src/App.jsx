@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProjectsCarousel from './components/ProjectsCarousel';
 import AboutMe from './components/AboutMe';
+import ManagedChannels from './components/ManagedChannels';
 import FeatureAsymmetricGrid from './components/FeatureAsymmetricGrid';
 import Footer from './components/Footer';
 import StudioCanvas from './components/StudioCanvas';
@@ -64,6 +65,7 @@ export default function App() {
         <Hero />
         <ProjectsCarousel />
         <AboutMe />
+        <ManagedChannels />
         <FeatureAsymmetricGrid />
       </main>
 
